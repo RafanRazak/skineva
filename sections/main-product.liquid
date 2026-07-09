@@ -1,6 +1,7 @@
 {%- assign product = all_products[section.settings.product] | default: product -%}
 {%- comment -%}
   Main Product Section - SkinEva Theme
+  Dynamically tracks and renders standard Shopify product properties.
 {%- endcomment -%}
 
 <section class="product-page-section section-padding" id="product">
@@ -9,26 +10,43 @@
     <!-- Left: Image Gallery -->
     <div class="product-gallery">
       <!-- Main Photo View -->
-      <div class="main-product-image">
-        <img 
-          src="{% if product.featured_image != blank %}{{ product.featured_image | image_url: width: 800 }}{% else %}https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop{% endif %}" 
-          alt="{{ product.title | default: 'SkinEva Form Shapewear Trunk' }}" 
-          id="main-product-gallery-target"
-        >
-      </div>
-
-      <!-- Thumbnail Selector Row -->
-      <div class="thumbnail-row">
-        <div class="thumbnail-item active" data-src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop">
-          <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=150&auto=format&fit=crop" alt="Thumbnail 1">
+      {%- if product.images.size > 0 -%}
+        <div class="main-product-image">
+          <img 
+            src="{{ product.featured_image | image_url: width: 800 }}" 
+            alt="{{ product.title | escape }}" 
+            id="main-product-gallery-target"
+          >
         </div>
-        <div class="thumbnail-item" data-src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop">
-          <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=150&auto=format&fit=crop" alt="Thumbnail 2">
+        <!-- Thumbnail Selector Row -->
+        <div class="thumbnail-row">
+          {%- for image in product.images limit: 4 -%}
+            <div class="thumbnail-item{% if forloop.first %} active{% endif %}" data-src="{{ image | image_url: width: 800 }}">
+              <img src="{{ image | image_url: width: 150 }}" alt="Thumbnail {{ forloop.index }}">
+            </div>
+          {%- endfor -%}
         </div>
-        <div class="thumbnail-item" data-src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=800&auto=format&fit=crop">
-          <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=150&auto=format&fit=crop" alt="Thumbnail 3">
+      {%- else -%}
+        <!-- Fallback Mock Gallery if product is blank -->
+        <div class="main-product-image">
+          <img 
+            src="{{ 'form_shapewear_trunk.jpg' | asset_url | default: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop' }}" 
+            alt="SkinEva Form Shapewear Trunk" 
+            id="main-product-gallery-target"
+          >
         </div>
-      </div>
+        <div class="thumbnail-row">
+          <div class="thumbnail-item active" data-src="{{ 'form_shapewear_trunk.jpg' | asset_url }}">
+            <img src="{{ 'form_shapewear_trunk.jpg' | asset_url }}" alt="Thumbnail 1">
+          </div>
+          <div class="thumbnail-item" data-src="{{ 'before_after_side_by_side.jpg' | asset_url }}">
+            <img src="{{ 'before_after_side_by_side.jpg' | asset_url }}" alt="Thumbnail 2">
+          </div>
+          <div class="thumbnail-item" data-src="{{ 'after_trunk.jpg' | asset_url }}">
+            <img src="{{ 'after_trunk.jpg' | asset_url }}" alt="Thumbnail 3">
+          </div>
+        </div>
+      {%- endif -%}
     </div>
 
     <!-- Right: Product Purchase Details Panel -->
@@ -36,21 +54,38 @@
       
       <!-- Brand & Title -->
       <div>
-        <span class="product-brand">SKINEVA LABS</span>
-        <h1 class="product-title">{{ product.title | default: 'SkinEva Form Shapewear Trunk' }}</h1>
+        <span class="product-brand">{{ product.vendor | default: 'SKINEVA LABS' | escape }}</span>
+        <h1 class="product-title">{{ product.title | default: 'SkinEva Form Shapewear Trunk' | escape }}</h1>
+        {%- if product != blank -%}
+          <p style="font-size: 1.25rem; font-weight: 500; margin-top: 0.5rem; color: var(--color-dark-gray);">Transform Your Shape Instantly</p>
+        {%- endif -%}
       </div>
 
       <!-- Pricing Row -->
       <div class="product-price-container">
-        <span class="product-price">$49.00</span>
-        <span class="product-price-compare">$70.00</span>
-        <span class="product-price-save">SAVE 30%</span>
+        {%- if product != blank -%}
+          <span class="product-price">{{ product.price | money }}</span>
+          {%- if product.compare_at_price > product.price -%}
+            <span class="product-price-compare">{{ product.compare_at_price | money }}</span>
+            {%- assign savings = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+            <span class="product-price-save">SAVE {{ savings }}%</span>
+          {%- endif -%}
+        {%- else -%}
+          <span class="product-price">$49.00</span>
+          <span class="product-price-compare">$70.00</span>
+          <span class="product-price-save">SAVE 30%</span>
+        {%- endif -%}
       </div>
 
       <!-- Brief Description -->
-      <p style="font-size: 1rem;">
-        Re-engineer your abdominal frame and posture. Engineered with high-tension double compression columns, invisible edges, and breathable mesh fabric. Designed to be worn comfortably all day long.
-      </p>
+      <div class="product-description" style="font-size: 1rem; color: var(--color-dark-gray);">
+        {%- if product.description != blank -%}
+          {{ product.description }}
+        {%- else -%}
+          <p>
+            Re-engineer your abdominal frame and posture. Engineered with high-tension double compression columns, invisible edges, and breathable mesh fabric. Designed to be worn comfortably all day long.
+          </p>
+        {%- endif -</div>
 
       <!-- Delivery estimate badge -->
       <div class="delivery-estimate">
@@ -63,33 +98,70 @@
         <span>⚡ Estimated Delivery: <strong>3-5 Business Days</strong> (Free Shipping Eligible)</span>
       </div>
 
-      <!-- Size Selector -->
-      <div class="selector-block">
-        <div class="selector-label">Size: <strong class="selected-variant-val">M-L</strong></div>
-        <div class="variant-options-grid">
-          <button class="variant-btn">S</button>
-          <button class="variant-btn active">M-L</button>
-          <button class="variant-btn">XL</button>
-          <button class="variant-btn">XXL</button>
-        </div>
-      </div>
+      <!-- Dynamic Product Form (Standard Shopify checkout integration) -->
+      {%- if product != blank -%}
+        {%- form 'product', product, id: 'product-form', class: 'product-form' -%}
+          <!-- Hidden input holding variant ID -->
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          
+          <!-- Variant selectors loop -->
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <div class="selector-block" data-option-index="{{ forloop.index0 }}">
+                <div class="selector-label">{{ option.name }}: <strong class="selected-variant-val">{{ option.selected_value }}</strong></div>
+                <div class="variant-options-grid">
+                  {%- for value in option.values -%}
+                    <button type="button" class="variant-btn{% if option.selected_value == value %} active{% endif %}" data-value="{{ value | escape }}">
+                      {{ value }}
+                    </button>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endunless -%}
 
-      <!-- Quantity Selector -->
-      <div class="selector-block">
-        <div class="selector-label">Quantity</div>
-        <div class="qty-input-container">
-          <button class="qty-btn prod-qty-minus" aria-label="Decrease quantity">-</button>
-          <span class="qty-value">1</span>
-          <button class="qty-btn prod-qty-plus" aria-label="Increase quantity">+</button>
-        </div>
-      </div>
+          <!-- Quantity Selector -->
+          <div class="selector-block">
+            <div class="selector-label">Quantity</div>
+            <div class="qty-input-container">
+              <button type="button" class="qty-btn prod-qty-minus" aria-label="Decrease quantity">-</button>
+              <input type="number" name="quantity" class="qty-value" value="1" min="1" style="width: 50px; text-align: center; font-weight: 600; border: none; background: none; font-size: 1rem;">
+              <button type="button" class="qty-btn prod-qty-plus" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
 
-      <!-- Main Add To Cart Action -->
-      <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 1rem;">
-        <button class="btn btn-primary add-to-cart-action product-buy-trigger" style="width: 100%; padding: 1.2rem; font-size: 1.05rem;">
-          Add to Cart
-        </button>
-      </div>
+          <!-- Add to Cart CTA -->
+          <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 1rem;">
+            <button type="submit" name="add" class="btn btn-primary add-to-cart-action product-buy-trigger" style="width: 100%; padding: 1.2rem; font-size: 1.05rem;">
+              Add to Cart
+            </button>
+          </div>
+        {%- endform -%}
+      {%- else -%}
+        <!-- Mock Fallback Form if product is blank -->
+        <div class="selector-block">
+          <div class="selector-label">Size: <strong class="selected-variant-val">M-L</strong></div>
+          <div class="variant-options-grid">
+            <button class="variant-btn">S</button>
+            <button class="variant-btn active">M-L</button>
+            <button class="variant-btn">XL</button>
+            <button class="variant-btn">XXL</button>
+          </div>
+        </div>
+        <div class="selector-block">
+          <div class="selector-label">Quantity</div>
+          <div class="qty-input-container">
+            <button class="qty-btn prod-qty-minus" aria-label="Decrease quantity">-</button>
+            <span class="qty-value" style="display: inline-block; width: 50px; text-align: center; font-weight: 600;">1</span>
+            <button class="qty-btn prod-qty-plus" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+        <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 1rem;">
+          <button class="btn btn-primary add-to-cart-action product-buy-trigger" style="width: 100%; padding: 1.2rem; font-size: 1.05rem;">
+            Add to Cart
+          </button>
+        </div>
+      {%- endif -%}
 
       <!-- Collapsible details accordion -->
       <div class="info-tabs-container">
@@ -139,7 +211,7 @@
           </button>
           <div class="tab-content">
             <div class="tab-content-inner">
-              Made with 75% Breathable Medical Nylon and 25% High-elastic Spandex. Built-in steel support columns. Hand wash in cold water using mild soap, air dry flat. Do not machine iron.
+              Made with 75% Breathable Medical Nylon and 25% High-elastic Spandex. Hand wash in cold water using mild soap, air dry flat. Do not machine iron.
             </div>
           </div>
         </div>
@@ -149,17 +221,19 @@
       <div class="fbt-container">
         <div class="fbt-title">Frequently Bought Together</div>
         <div class="fbt-items">
-          <!-- Item 1 (This product, checked by default, disabled toggle) -->
           <div class="fbt-item">
             <input type="checkbox" checked disabled>
-            <img class="fbt-img" src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=150&auto=format&fit=crop" alt="SkinEva Belt">
+            {%- if product.featured_image != blank -%}
+              <img class="fbt-img" src="{{ product.featured_image | image_url: width: 150 }}" alt="{{ product.title | escape }}">
+            {%- else -%}
+              <img class="fbt-img" src="{{ 'form_shapewear_trunk.jpg' | asset_url | default: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=150&auto=format&fit=crop' }}" alt="SkinEva Trunk">
+            {%- endif -%}
             <div class="fbt-meta">
-              <div class="fbt-item-title"><strong>This Item:</strong> SkinEva Form Shapewear Trunk</div>
-              <div class="fbt-item-price">$49.00</div>
+              <div class="fbt-item-title"><strong>This Item:</strong> {{ product.title | default: 'SkinEva Form Shapewear Trunk' | escape }}</div>
+              <div class="fbt-item-price">{{ product.price | money | default: '$49.00' }}</div>
             </div>
           </div>
 
-          <!-- Item 2 (Cross sell) -->
           <div class="fbt-item">
             <input type="checkbox" class="fbt-checkbox" id="fbt-cross-1" data-price="15.00" data-name="SkinEva Heavy Duty Band" data-image="https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=150&auto=format&fit=crop">
             <label for="fbt-cross-1" style="cursor: pointer; display: flex; align-items: center; gap: 1rem; width: 100%;">
@@ -171,7 +245,6 @@
             </label>
           </div>
 
-          <!-- Item 3 (Cross sell 2) -->
           <div class="fbt-item">
             <input type="checkbox" class="fbt-checkbox" id="fbt-cross-2" data-price="25.00" data-name="SkinEva Breathable Chest Corrector" data-image="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=150&auto=format&fit=crop">
             <label for="fbt-cross-2" style="cursor: pointer; display: flex; align-items: center; gap: 1rem; width: 100%;">
@@ -184,11 +257,10 @@
           </div>
         </div>
 
-        <!-- Bundle checkout footer -->
         <div class="fbt-bundle-action">
           <div>
             <div style="font-size: 0.85rem; color: var(--color-text-muted);">Total Price:</div>
-            <div class="fbt-total-price">$49.00</div>
+            <div class="fbt-total-price">{{ product.price | money | default: '$49.00' }}</div>
           </div>
           <button class="fbt-buy-btn">Add Bundle to Cart</button>
         </div>
@@ -201,8 +273,8 @@
 <!-- Floating Mobile Add To Cart Bar -->
 <div class="floating-add-cart">
   <div class="floating-p-meta">
-    <div class="floating-p-title">{{ product.title | default: 'SkinEva Form Shapewear Trunk' }}</div>
-    <div class="floating-p-price">$49.00</div>
+    <div class="floating-p-title">{{ product.title | default: 'SkinEva Form Shapewear Trunk' | escape }}</div>
+    <div class="floating-p-price">{{ product.price | money | default: '$49.00' }}</div>
   </div>
   <button class="btn btn-primary floating-add-cart-action" style="padding: 0.75rem 1.5rem; font-size: 0.9rem; border-radius: var(--radius-sm);">
     Add to Cart
