@@ -1,0 +1,97 @@
+{%- comment -%}
+  Lifestyle Gallery Section - SkinEva Theme
+{%- endcomment -%}
+
+<section class="lifestyle-gallery-section section-padding">
+  <div class="container">
+    <!-- Header -->
+    <div class="section-header reveal">
+      <span class="text-uppercase text-muted">Daily Inspiration</span>
+      <h2>{{ section.settings.heading | default: 'Designed For Every Scenario' }}</h2>
+      <p>{{ section.settings.subheading | default: 'Seamlessly transition from high-intensity workouts to professional environments.' }}</p>
+    </div>
+
+    <!-- Grid -->
+    <div class="gallery-grid">
+      <!-- Item 1: Gym -->
+      <div class="gallery-item reveal">
+        <img 
+          src="{{ section.settings.img_1 | image_url: width: 600 | default: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=600&auto=format&fit=crop' }}" 
+          alt="Gym Workout Shapewear"
+          loading="lazy"
+        >
+        <div class="gallery-overlay">WORKOUTS</div>
+      </div>
+
+      <!-- Item 2: Office -->
+      <div class="gallery-item reveal">
+        <img 
+          src="{{ section.settings.img_2 | image_url: width: 600 | default: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=600&auto=format&fit=crop' }}" 
+          alt="Office Wear Comfort"
+          loading="lazy"
+        >
+        <div class="gallery-overlay">OFFICE WEAR</div>
+      </div>
+
+      <!-- Item 3: Casual -->
+      <div class="gallery-item reveal">
+        <img 
+          src="{{ section.settings.img_3 | image_url: width: 600 | default: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=600&auto=format&fit=crop' }}" 
+          alt="Casual Everyday Use"
+          loading="lazy"
+        >
+        <div class="gallery-overlay">CASUAL OUTFITS</div>
+      </div>
+
+      <!-- Item 4: Layered -->
+      <div class="gallery-item reveal">
+        <img 
+          src="{{ section.settings.img_4 | image_url: width: 600 | default: 'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?q=80&w=600&auto=format&fit=crop' }}" 
+          alt="Invisible Under Shirt"
+          loading="lazy"
+        >
+        <div class="gallery-overlay">UNDER SHIRTS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lifestyle Gallery",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Designed For Every Scenario"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Seamlessly transition from high-intensity workouts to professional environments."
+    },
+    {
+      "type": "image_picker",
+      "id": "img_1",
+      "label": "Gallery Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "img_2",
+      "label": "Gallery Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "img_3",
+      "label": "Gallery Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "img_4",
+      "label": "Gallery Image 4"
+    }
+  ]
+}
+{% endschema %}

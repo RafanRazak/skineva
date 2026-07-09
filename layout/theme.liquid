@@ -1,0 +1,71 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#111111">
+    <link rel="canonical" href="{{ canonical_url }}">
+    
+    <!-- Preconnect to external assets -->
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags -%} &ndash; tagged "{{ current_tags | join: ', ' }}"{%- endif -%}
+      {%- if current_page != 1 -%} &ndash; Page {{ current_page }}{- endif -%}
+      {%- unless page_title contains shop.name -%} &ndash; {{ shop.name }}{- endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    <!-- Meta Open Graph and Twitter SEO tags -->
+    {% render 'meta-tags' %}
+
+    {{ content_for_header }}
+
+    <!-- Link stylesheet files -->
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    
+    <style>
+      :root {
+        --color-bg: {{ settings.color_bg | default: '#ffffff' }};
+        --color-text: {{ settings.color_text | default: '#111111' }};
+        --color-accent: {{ settings.color_accent | default: '#111111' }};
+        --color-light-gray: {{ settings.color_light_gray | default: '#f7f7f7' }};
+        --color-dark-gray: {{ settings.color_dark_gray | default: '#444444' }};
+        --font-main: {{ settings.font_family | default: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif" }};
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Accessibility Skip to content link -->
+    <a class="skip-to-content-link button visually-hidden" href="#MainContent" style="position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden;">
+      Skip to content
+    </a>
+
+    <!-- Global navigation headers -->
+    {% section 'header' %}
+
+    <!-- Main Dynamic Content Wrapper -->
+    <main id="MainContent" class="content-for-layout" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    <!-- Global footers and AJAX drawers -->
+    {% section 'footer' %}
+    {% render 'cart-drawer' %}
+
+    <!-- Link theme JS asset script -->
+    <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+  </body>
+</html>

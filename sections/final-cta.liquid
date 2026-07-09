@@ -1,0 +1,46 @@
+{%- comment -%}
+  Final CTA Section - SkinEva Theme
+{%- endcomment -%}
+
+<section class="final-cta-section section-padding text-center">
+  <div class="container reveal">
+    <span class="text-uppercase" style="letter-spacing: 0.15em; font-weight: 600; color: #888; display: block; margin-bottom: 1.5rem;">Take Action Today</span>
+    <h2>{{ section.settings.heading | default: 'Ready To Feel More Confident?' }}</h2>
+    <p>{{ section.settings.description | default: 'Unlock your best shape and posture. Try SkinEva risk-free with our 30-day confidence guarantee.' }}</p>
+    
+    <a href="{{ section.settings.button_link | default: '#product' }}" class="btn btn-primary btn-lg" style="font-size: 1.1rem; padding: 1.2rem 2.8rem; box-shadow: 0 4px 20px rgba(255,255,255,0.1);">
+      {{ section.settings.button_text | default: 'Buy Now & Save 10%' }}
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Final CTA",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Ready To Feel More Confident?"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Unlock your best shape and posture. Try SkinEva risk-free with our 30-day confidence guarantee."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Buy Now & Save 10%"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ]
+}
+{% endschema %}

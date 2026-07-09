@@ -1,0 +1,65 @@
+{%- comment -%}
+  Footer Section - SkinEva Theme
+{%- endcomment -%}
+
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Brand column -->
+      <div class="footer-brand">
+        <h3>{{ shop.name | default: 'SKINEVA' }}</h3>
+        <p>{{ section.settings.bio | default: 'Premium men\'s shapewear designed to restore posture alignment and abdominal slimness with daily breathable comfort.' }}</p>
+      </div>
+
+      <!-- Links Column 1 -->
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul class="footer-links">
+          <li><a href="#product">Elite Slimming Belt</a></li>
+          <li><a href="#benefits">Technology</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+
+      <!-- Links Column 2 -->
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="/policies/shipping-policy">Shipping Policy</a></li>
+          <li><a href="/policies/refund-policy">Refund Policy</a></li>
+          <li><a href="/policies/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/policies/terms-of-service">Terms of Service</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:support@skineva.com">support@skineva.com</a></li>
+          <li><span style="font-size: 0.95rem; color: var(--color-dark-gray);">1-800-SKIN-EVA</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom copyright -->
+    <div class="footer-bottom">
+      <div>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | default: 'SkinEva' }}. All rights reserved.</div>
+      <div>Designed for modern confidence.</div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "bio",
+      "label": "Brand Bio Text",
+      "default": "Premium men's shapewear designed to restore posture alignment and abdominal slimness with daily breathable comfort."
+    }
+  ]
+}
+{% endschema %}

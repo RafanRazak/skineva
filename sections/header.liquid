@@ -1,0 +1,99 @@
+{%- comment -%}
+  Header Section - SkinEva Theme
+{%- endcomment -%}
+
+<header class="site-header" id="site-header">
+  <div class="container header-container">
+    <!-- Logo -->
+    <a href="/" class="logo">
+      {%- if section.settings.logo != blank -%}
+        <img src="{{ section.settings.logo | image_url: width: 150 }}" alt="{{ shop.name }}" style="max-height: 40px;">
+      {%- else -%}
+        {{ shop.name | default: 'SKINEVA' }}
+      {%- endif -%}
+    </a>
+
+    <!-- Nav Links (Desktop) -->
+    <nav class="nav-links" aria-label="Main Navigation">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}" class="nav-item">{{ link.title }}</a>
+      {%- else -%}
+        <!-- Default Fallback Links -->
+        <a href="#product" class="nav-item">Product</a>
+        <a href="#reviews" class="nav-item">Reviews</a>
+        <a href="#contact" class="nav-item">Contact</a>
+      {%- endfor -%}
+    </nav>
+
+    <!-- Header Actions (Cart & CTA) -->
+    <div class="header-actions">
+      <!-- Cart Icon Trigger -->
+      <button class="cart-icon-btn" aria-label="Open Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="cart-badge">1</span>
+      </button>
+
+      <!-- Buy CTA -->
+      <a href="{{ section.settings.cta_link | default: '#product' }}" class="btn btn-primary" style="padding: 0.6rem 1.4rem; font-size: 0.85rem; border-radius: var(--radius-sm);">
+        {{ section.settings.cta_text | default: 'Buy Now' }}
+      </a>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<div class="mobile-nav-drawer" id="mobile-nav-drawer">
+  <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+    {%- for link in section.settings.menu.links -%}
+      <a href="{{ link.url }}" class="mobile-nav-item">{{ link.title }}</a>
+    {%- else -%}
+      <a href="#product" class="mobile-nav-item">Product</a>
+      <a href="#reviews" class="mobile-nav-item">Reviews</a>
+      <a href="#contact" class="mobile-nav-item">Contact</a>
+    {%- endfor -%}
+  </nav>
+  
+  <a href="{{ section.settings.cta_link | default: '#product' }}" class="btn btn-primary" style="margin-top: auto; width: 100%;">
+    {{ section.settings.cta_text | default: 'Buy Now' }}
+  </a>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu Link List"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Text",
+      "default": "Buy Now"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA Link"
+    }
+  ]
+}
+{% endschema %}

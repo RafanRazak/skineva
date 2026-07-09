@@ -1,0 +1,109 @@
+{%- comment -%}
+  Benefits Grid Section - SkinEva Theme
+{%- endcomment -%}
+
+<section class="benefits-section section-padding" id="benefits">
+  <div class="container">
+    <!-- Header -->
+    <div class="section-header reveal">
+      <span class="text-uppercase text-muted">Core Technology</span>
+      <h2>{{ section.settings.heading | default: 'Designed For Maximum Performance' }}</h2>
+      <p>{{ section.settings.subheading | default: 'Engineered with advanced compression panels to deliver instant confidence and long-lasting comfort.' }}</p>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="benefits-grid">
+      <!-- Card 1 -->
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrapper">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <h3>Instant Slimming</h3>
+        <p>Advanced high-elastic panels compress your waistline instantly, smoothing out bulges and creating a sleeker silhouette.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrapper">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <h3>Posture Support</h3>
+        <p>Integrated back support columns reinforce proper spinal alignment, reducing lower back fatigue and encouraging a confident stance.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrapper">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2s-8 4-8 10c0 4.4 3.6 8 8 8s8-3.6 8-8c0-6-8-10-8-10z"></path>
+          </svg>
+        </div>
+        <h3>Sweat Enhancing</h3>
+        <p>Specially layered core lining amplifies thermal activity during motion, boosting caloric burn and waist detoxification.</p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrapper">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+        <h3>Comfortable All Day</h3>
+        <p>Ultra-flexible construction behaves like a second skin, preventing pinching, binding, or chafing over long hours of wear.</p>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrapper">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+          </svg>
+        </div>
+        <h3>Invisible Fit</h3>
+        <p>Laser-cut seamless edges and ultra-thin profiles make the garment completely invisible under thin, form-fitting outer shirts.</p>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrapper">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            <path d="M2 12h20"></path>
+          </svg>
+        </div>
+        <h3>Breathable Material</h3>
+        <p>Micro-mesh weave structure allows warm air to escape easily, keeping your core skin dry and cool during hot seasons.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Benefits Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Designed For Maximum Performance"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Engineered with advanced compression panels to deliver instant confidence and long-lasting comfort."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,88 @@
+{%- comment -%}
+  Before/After Interactive Slider Section - SkinEva Theme
+{%- endcomment -%}
+
+<section class="before-after-section section-padding">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header reveal">
+      <span class="text-uppercase text-muted">Visible Results</span>
+      <h2>{{ section.settings.heading | default: 'Real Transformations' }}</h2>
+      <p>{{ section.settings.subheading | default: 'Slide to compare the immediate difference in body posture and outline with SkinEva garments.' }}</p>
+    </div>
+
+    <!-- Slider Box -->
+    <div class="slider-wrapper reveal">
+      <!-- Before (Bottom Layer) -->
+      <div class="slider-image-container slider-before">
+        <img 
+          class="slider-img" 
+          src="{{ section.settings.before_image | image_url: width: 1000 | default: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1000&auto=format&fit=crop' }}" 
+          alt="Before SkinEva"
+        >
+        <span class="slider-label slider-label-before">Before SkinEva</span>
+      </div>
+      
+      <!-- After (Top Layer - Clip-path/width controlled) -->
+      <div class="slider-image-container slider-after" id="slider-after-layer">
+        <img 
+          class="slider-img" 
+          src="{{ section.settings.after_image | image_url: width: 1000 | default: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=1000&auto=format&fit=crop' }}" 
+          alt="After SkinEva"
+        >
+        <span class="slider-label slider-label-after">With SkinEva</span>
+      </div>
+
+      <!-- Handle Line -->
+      <div class="slider-handle" id="slider-handle-bar">
+        <div class="slider-handle-button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="7 8 3 12 7 16"></polyline>
+            <polyline points="17 8 21 12 17 16"></polyline>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Invisible range input tracker -->
+      <input 
+        type="range" 
+        min="0" 
+        max="100" 
+        value="50" 
+        class="slider-input" 
+        id="slider-range-trigger" 
+        aria-label="Before and after split slider control"
+      >
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Before / After Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Real Transformations"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Slide to compare the immediate difference in body posture and outline with SkinEva garments."
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image",
+      "label": "Before Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image",
+      "label": "After Image"
+    }
+  ]
+}
+{% endschema %}

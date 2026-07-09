@@ -1,0 +1,122 @@
+{%- comment -%}
+  Hero Section - SkinEva Theme
+{%- endcomment -%}
+
+<section class="hero-section">
+  <div class="container hero-grid">
+    <!-- Left: Content -->
+    <div class="hero-content reveal">
+      <span class="hero-subtitle">{{ section.settings.subtitle | default: 'Premium Men\'s Shapewear' }}</span>
+      <h1 class="hero-title">{{ section.settings.title | default: 'Transform Your Shape Instantly' }}</h1>
+      <p class="hero-desc">
+        {{ section.settings.description | default: 'Look slimmer. Feel confident. Stay comfortable all day.' }}
+      </p>
+      
+      <!-- CTA Buttons -->
+      <div class="hero-buttons">
+        <a href="{{ section.settings.primary_btn_link | default: '#product' }}" class="btn btn-primary">
+          {{ section.settings.primary_btn_text | default: 'Buy Now' }}
+        </a>
+        <a href="{{ section.settings.secondary_btn_link | default: '#benefits' }}" class="btn btn-secondary">
+          {{ section.settings.secondary_btn_text | default: 'Learn More' }}
+        </a>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="trust-badges-hero">
+        <div class="badge-item">
+          <!-- Checkmark SVG -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>Comfortable</span>
+        </div>
+        <div class="badge-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>Invisible Under Clothes</span>
+        </div>
+        <div class="badge-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>Adjustable Fit</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Visual (Image or Video) -->
+    <div class="hero-visual reveal">
+      {%- if section.settings.video_url != blank -%}
+        <video autoplay muted loop playsinline poster="{{ section.settings.image | image_url: width: 1000 }}">
+          <source src="{{ section.settings.video_url }}" type="video/mp4">
+        </video>
+      {%- else -%}
+        <img 
+          src="{{ section.settings.image | image_url: width: 1000 | default: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000&auto=format&fit=crop' }}" 
+          alt="{{ section.settings.title | default: 'Transform Your Shape Instantly' }}" 
+          loading="eager"
+        >
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle Tagline",
+      "default": "Premium Men's Shapewear"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Transform Your Shape Instantly"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Look slimmer. Feel confident. Stay comfortable all day."
+    },
+    {
+      "type": "text",
+      "id": "primary_btn_text",
+      "label": "Primary Button Text",
+      "default": "Buy Now"
+    },
+    {
+      "type": "url",
+      "id": "primary_btn_link",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_btn_text",
+      "label": "Secondary Button Text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "secondary_btn_link",
+      "label": "Secondary Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero Image (Poster)"
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Hero Video MP4 URL (Optional)"
+    }
+  ]
+}
+{% endschema %}

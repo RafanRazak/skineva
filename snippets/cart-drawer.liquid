@@ -1,0 +1,91 @@
+{%- comment -%}
+  AJAX Cart Drawer Snippet - SkinEva Theme
+{%- endcomment -%}
+
+<div class="cart-overlay" aria-hidden="true"></div>
+<div class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="CartTitle">
+  <!-- Header -->
+  <div class="cart-header">
+    <h3 id="CartTitle">Your Cart</h3>
+    <button class="cart-close-btn" aria-label="Close Cart">
+      <!-- Close SVG Icon -->
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Content -->
+  <div class="cart-content-wrapper">
+    <!-- Free Shipping Progress -->
+    <div class="shipping-progress-container">
+      <div class="shipping-progress-text">
+        Spend <strong>$26.00 more</strong> to unlock <strong>FREE Shipping</strong>.
+      </div>
+      <div class="shipping-bar-bg">
+        <div class="shipping-bar-fill" style="width: 65%;"></div>
+      </div>
+    </div>
+
+    <!-- Items List (Populated via theme.js) -->
+    <div class="cart-items-list">
+      <!-- Example Initial Item (matching theme.js default state for immediate visual) -->
+      <div class="cart-item" data-index="0">
+        <img class="cart-item-img" src="assets/form_shapewear_trunk.jpg" alt="SkinEva Form Shapewear Trunk">
+        <div class="cart-item-details">
+          <div>
+            <div class="cart-item-name">SkinEva Form Shapewear Trunk</div>
+            <div class="cart-item-variant">Black / M-L</div>
+          </div>
+          <div class="cart-item-price">$49.00</div>
+          <div class="cart-qty-selector">
+            <button class="cart-qty-btn qty-minus" data-index="0">-</button>
+            <span class="cart-qty-val">1</span>
+            <button class="cart-qty-btn qty-plus" data-index="0">+</button>
+          </div>
+          <button class="cart-item-remove" data-index="0">Remove</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="cart-empty-message" style="display: none;">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin: 0 auto 1rem; opacity: 0.5;">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <p>Your cart is empty.</p>
+    </div>
+
+    <!-- Upsell Recommendations -->
+    <div class="cart-upsell-container">
+      <div class="cart-upsell-title">Complete Your Routine</div>
+      <div class="cart-upsell-item">
+        <img class="cart-upsell-img" src="https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=200&auto=format&fit=crop" alt="SkinEva Resistance Band">
+        <div class="cart-upsell-info">
+          <div class="cart-upsell-name">SkinEva Heavy Duty Band</div>
+          <div class="cart-upsell-price">$15.00</div>
+        </div>
+        <button class="cart-upsell-btn" data-name="SkinEva Heavy Duty Band" data-price="15.00" data-image="https://images.unsplash.com/photo-1618220179428-22790b461013?q=80&w=200&auto=format&fit=crop">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="cart-footer">
+    <!-- Discount Code Input -->
+    <div class="discount-code-container">
+      <input type="text" class="discount-input" placeholder="CONFIDENCE10 (10% off)" aria-label="Discount Code">
+      <button class="discount-btn">Apply</button>
+    </div>
+    
+    <div class="cart-subtotal-row">
+      <span>Subtotal</span>
+      <span class="subtotal-val">$49.00</span>
+    </div>
+    
+    <button class="checkout-btn">Proceed to Checkout</button>
+  </div>
+</div>

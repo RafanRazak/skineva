@@ -1,0 +1,74 @@
+{%- comment -%}
+  Why Choose Us (Comparison) Section - SkinEva Theme
+{%- endcomment -%}
+
+<section class="why-choose-us-section section-padding">
+  <div class="container">
+    <!-- Header -->
+    <div class="section-header reveal">
+      <span class="text-uppercase text-muted">Why SkinEva</span>
+      <h2>{{ section.settings.heading | default: 'Unrivaled Superiority' }}</h2>
+      <p>{{ section.settings.subheading | default: 'See how our medical-grade construction compares to typical market alternatives.' }}</p>
+    </div>
+
+    <!-- Table Wrapper -->
+    <div class="comparison-wrapper reveal">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Features</th>
+            <th class="col-highlight">SKINEVA</th>
+            <th class="col-other">Standard Competitors</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Premium Materials</strong></td>
+            <td class="col-highlight"><span class="check-icon">✔</span> (Hypoallergenic Nylon & Spandex)</td>
+            <td class="col-other"><span class="cross-icon">✘</span> (Cheap Polyester blend)</td>
+          </tr>
+          <tr>
+            <td><strong>Stronger Compression</strong></td>
+            <td class="col-highlight"><span class="check-icon">✔</span> (Double-tension abdominal panels)</td>
+            <td class="col-other"><span class="cross-icon">✘</span> (Single thin elastic layer)</td>
+          </tr>
+          <tr>
+            <td><strong>All-Day Comfort</strong></td>
+            <td class="col-highlight"><span class="check-icon">✔</span> (Second-skin breathable mesh)</td>
+            <td class="col-other"><span class="cross-icon">✘</span> (Chafes and traps body sweat)</td>
+          </tr>
+          <tr>
+            <td><strong>Anti-Roll Durability</strong></td>
+            <td class="col-highlight"><span class="check-icon">✔</span> (Integrated flexible steel rib bones)</td>
+            <td class="col-other"><span class="cross-icon">✘</span> (Slides down immediately on bend)</td>
+          </tr>
+          <tr>
+            <td><strong>Warranty</strong></td>
+            <td class="col-highlight"><span class="check-icon">✔</span> (30-Day Satisfaction Guarantee)</td>
+            <td class="col-other"><span class="cross-icon">✘</span> (No refund policies allowed)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why Choose Us Table",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Unrivaled Superiority"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "See how our medical-grade construction compares to typical market alternatives."
+    }
+  ]
+}
+{% endschema %}

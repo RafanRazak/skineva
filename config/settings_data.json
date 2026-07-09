@@ -1,0 +1,21 @@
+{
+  "current": {
+    "sections": {},
+    "color_bg": "#ffffff",
+    "color_text": "#111111",
+    "color_accent": "#111111",
+    "color_light_gray": "#f7f7f7",
+    "color_dark_gray": "#444444",
+    "font_family": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+  },
+  "presets": {
+    "Default": {
+      "color_bg": "#ffffff",
+      "color_text": "#111111",
+      "color_accent": "#111111",
+      "color_light_gray": "#f7f7f7",
+      "color_dark_gray": "#444444",
+      "font_family": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+    }
+  }
+}
