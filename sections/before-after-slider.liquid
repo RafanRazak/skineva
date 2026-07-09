@@ -17,7 +17,7 @@
       <div class="slider-image-container slider-before">
         <img 
           class="slider-img" 
-          src="{{ section.settings.before_image | image_url: width: 1000 | default: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1000&auto=format&fit=crop' }}" 
+          src="{% if section.settings.before_image != blank %}{{ section.settings.before_image | image_url: width: 1000 }}{% else %}https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1000&auto=format&fit=crop{% endif %}" 
           alt="Before SkinEva"
         >
         <span class="slider-label slider-label-before">Before SkinEva</span>
@@ -27,7 +27,7 @@
       <div class="slider-image-container slider-after" id="slider-after-layer">
         <img 
           class="slider-img" 
-          src="{{ section.settings.after_image | image_url: width: 1000 | default: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=1000&auto=format&fit=crop' }}" 
+          src="{% if section.settings.after_image != blank %}{{ section.settings.after_image | image_url: width: 1000 }}{% else %}https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=1000&auto=format&fit=crop{% endif %}" 
           alt="After SkinEva"
         >
         <span class="slider-label slider-label-after">With SkinEva</span>

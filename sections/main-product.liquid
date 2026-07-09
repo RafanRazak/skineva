@@ -1,3 +1,4 @@
+{%- assign product = all_products[section.settings.product] | default: product -%}
 {%- comment -%}
   Main Product Section - SkinEva Theme
 {%- endcomment -%}
@@ -10,7 +11,7 @@
       <!-- Main Photo View -->
       <div class="main-product-image">
         <img 
-          src="{{ product.featured_image | image_url: width: 800 | default: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop' }}" 
+          src="{% if product.featured_image != blank %}{{ product.featured_image | image_url: width: 800 }}{% else %}https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=crop{% endif %}" 
           alt="{{ product.title | default: 'SkinEva Form Shapewear Trunk' }}" 
           id="main-product-gallery-target"
         >
@@ -211,6 +212,12 @@
 {% schema %}
 {
   "name": "Product Core",
-  "settings": []
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Selected Product (Fallback to current template product)"
+    }
+  ]
 }
 {% endschema %}
